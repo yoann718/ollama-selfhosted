@@ -1,0 +1,21 @@
+# Déploiement Open WebUI.
+#
+# Ollama doit être installé sur l'hôte et écouter sur le port 11434.
+# Depuis Linux, host-gateway permet au conteneur de joindre l'hôte.
+
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    restart: always
+    ports:
+      - "3000:8080"
+    environment:
+      OLLAMA_BASE_URL: "http://host-gateway:11434"
+    extra_hosts:
+      - "host-gateway:host-gateway"
+    volumes:
+      - open-webui-data:/app/backend/data
+
+volumes:
+  open-webui-data:

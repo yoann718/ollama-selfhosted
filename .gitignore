@@ -1,0 +1,28 @@
+# Logs
+*.log
+logs/
+
+# Fichiers temporaires
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+
+# Environnements locaux
+.env
+.env.local
+
+# Données locales
+data/
+open-webui-data/
+
+# Clés et certificats locaux
+*.pem
+*.key
+*.crt
+
+# Archives générées
+*.zip
+*.tar
+*.tar.gz

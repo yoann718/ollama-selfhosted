@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture Ollama Selfhosted</title>
+  <desc id="desc">Schéma montrant un navigateur qui accède à Open WebUI, relié à Ollama et au modèle local phi3 sur un serveur Ubuntu ou Debian.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+
+    <style>
+      .bg { fill: #f8fafc; }
+      .server { fill: #eef4ff; stroke: #93b4f4; stroke-width: 2; rx: 18; }
+      .card { fill: #ffffff; stroke: #263244; stroke-width: 2; rx: 12; }
+      .soft { fill: #f8fbff; stroke: #2563eb; stroke-width: 2; rx: 12; }
+      .chip { fill: #eaf2ff; stroke: #bfdbfe; stroke-width: 1; rx: 16; }
+      .title { font: 700 28px Arial, sans-serif; fill: #111827; }
+      .subtitle { font: 16px Arial, sans-serif; fill: #4b5563; }
+      .section { font: 700 14px Arial, sans-serif; fill: #1d4ed8; text-transform: uppercase; }
+      .label { font: 700 20px Arial, sans-serif; fill: #111827; }
+      .text { font: 15px Arial, sans-serif; fill: #374151; }
+      .small { font: 13px Arial, sans-serif; fill: #4b5563; }
+      .port { font: 700 13px Arial, sans-serif; fill: #1d4ed8; }
+      .arrow { stroke: #2563eb; stroke-width: 3; fill: none; marker-end: url(#arrow); stroke-linecap: round; }
+      .muted-arrow { stroke: #64748b; stroke-width: 2.5; fill: none; marker-end: url(#arrow); stroke-linecap: round; stroke-dasharray: 7 7; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="960" height="520"/>
+
+  <text class="title" x="480" y="52" text-anchor="middle">Architecture locale Ollama + Open WebUI</text>
+  <text class="subtitle" x="480" y="80" text-anchor="middle">Déploiement simple sur serveur Ubuntu/Debian avec modèle local phi3</text>
+
+  <rect class="card" x="48" y="190" width="172" height="118"/>
+  <text class="label" x="134" y="234" text-anchor="middle">Navigateur</text>
+  <text class="text" x="134" y="263" text-anchor="middle">Poste utilisateur</text>
+  <rect class="chip" x="82" y="278" width="104" height="28"/>
+  <text class="port" x="134" y="297" text-anchor="middle">HTTP :3000</text>
+
+  <rect class="server" x="284" y="126" width="628" height="260"/>
+  <text class="section" x="314" y="160">Serveur local</text>
+  <text class="small" x="314" y="182">Ubuntu Server / Debian avec Docker et systemd</text>
+
+  <rect class="soft" x="330" y="220" width="180" height="118"/>
+  <text class="label" x="420" y="262" text-anchor="middle">Open WebUI</text>
+  <text class="text" x="420" y="291" text-anchor="middle">Conteneur Docker</text>
+  <rect class="chip" x="363" y="306" width="114" height="28"/>
+  <text class="port" x="420" y="325" text-anchor="middle">Port hôte 3000</text>
+
+  <rect class="card" x="568" y="220" width="154" height="118"/>
+  <text class="label" x="645" y="262" text-anchor="middle">Ollama</text>
+  <text class="text" x="645" y="291" text-anchor="middle">Service systemd</text>
+  <rect class="chip" x="586" y="306" width="118" height="28"/>
+  <text class="port" x="645" y="325" text-anchor="middle">0.0.0.0:11434</text>
+
+  <rect class="card" x="772" y="220" width="104" height="118"/>
+  <text class="label" x="824" y="262" text-anchor="middle">phi3</text>
+  <text class="text" x="824" y="291" text-anchor="middle">Modèle</text>
+  <text class="small" x="824" y="314" text-anchor="middle">local</text>
+
+  <line class="arrow" x1="220" y1="249" x2="320" y2="249"/>
+  <line class="arrow" x1="510" y1="279" x2="558" y2="279"/>
+  <line class="arrow" x1="722" y1="279" x2="762" y2="279"/>
+
+  <text class="port" x="540" y="260" text-anchor="middle">API :11434</text>
+
+  <path class="muted-arrow" d="M 134 347 C 210 448, 515 446, 645 348"/>
+  <rect class="chip" x="342" y="419" width="278" height="32"/>
+  <text class="small" x="481" y="440" text-anchor="middle">Accès direct possible : shell / SSH / API REST</text>
+
+  <text class="small" x="480" y="486" text-anchor="middle">Usage prévu : lab local ou réseau privé. Protéger les ports avant toute exposition publique.</text>
+</svg>
